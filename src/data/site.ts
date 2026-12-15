@@ -12,8 +12,8 @@ import kevinngyoga from '../assets/projects/kevinngyoga-1.png';
 
 export const site = {
   name: 'Robin Guan',
-  title: 'Robin Guan · Front-end developer',
-  description: 'I’m Robin, a front-end developer with an eye for UI/UX design!',
+  title: 'Robin Guan · Full-stack developer',
+  description: 'I’m Robin, a full-stack developer who loves solving problems, from the interface down to the services behind it.',
   email: 'hello@robinguan.com',
   social: [
     { name: 'GitHub', url: 'https://github.com/RobinRobinG' },
