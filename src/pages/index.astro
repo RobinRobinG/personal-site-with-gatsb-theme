@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { current, site, work } from '../data/site';
+import { current as allCurrent, site, work as allWork } from '../data/site';
+
+const current = allCurrent.filter((p) => !p.hidden);
+const work = allWork.filter((p) => !p.hidden);
 ---
 
 <Base>
@@ -39,7 +42,7 @@ import { current, site, work } from '../data/site';
   <span class="p">loves</span>: <span class="s">'solving problems'</span>,
   <span class="p">eye</span>: <span class="s">'UI/UX design'</span>,
   <span class="p">stack</span>: [<span class="s">'React'</span>, <span class="s">'Angular'</span>, <span class="s">'Node.js'</span>, <span class="s">'AWS'</span>],
-  <span class="p">building</span>: [<span class="s">'tinytools'</span>, <span class="s">'scrum poker'</span>],
+  <span class="p">building</span>: [<span class="s">'tinytools'</span>],
   <span class="p">sayHello</span>: <span class="l">true</span>,
 {'}'};</code></pre>
     </figure>
