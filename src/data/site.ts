@@ -34,6 +34,8 @@ export interface Project {
   links: Link[];
   /** Accent colour for the card, from the tinytools palette. */
   accent: string;
+  /** Kept here but not shown on the page. Remove to show it again. */
+  hidden?: boolean;
 }
 
 const visit = (href: string): Link => ({ label: 'Visit site', href });
@@ -55,6 +57,7 @@ export const current: Project[] = [
   {
     emoji: '♠️',
     name: 'Scrum Poker',
+    hidden: true,
     description:
       'A live planning-poker table for sprint planning. Share a room link, vote privately, reveal together, and keep a running list of estimates. Rooms remember their deck, custom cards and colour theme.',
     tags: ['TypeScript', 'Vite', 'Netlify Functions', 'Netlify Blobs'],
