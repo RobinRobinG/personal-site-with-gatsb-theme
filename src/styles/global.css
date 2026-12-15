@@ -1,0 +1,77 @@
+/* The tinytools look: dark "terminal night" surfaces, Instrument Sans + JetBrains Mono. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0e12;
+  --surface: #14151b;
+  --raise: #1b1d24;
+  --well: #0f1015;
+  --line: #262830;
+  --ink: #e8e8ee;
+  --mute: #9a9cab;
+  --faint: #828596;
+  --btn: #2a2d37;
+  --accent: #b49cff;
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 75% -200px, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%) no-repeat,
+    var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: var(--accent); }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 9px;
+  border: 1px solid var(--btn);
+  background: var(--btn);
+  color: var(--ink);
+  font: 600 14.5px var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover { background: #343845; border-color: #343845; }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn.pri:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); }
+
+.eyebrow {
+  margin: 0 0 12px;
+  font: 500 13px var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.section-title {
+  margin: 0 0 8px;
+  font: 600 clamp(26px, 3.2vw, 34px) / 1.15 var(--mono);
+  letter-spacing: -0.03em;
+}
+.section-lead { margin: 0 0 32px; color: var(--mute); max-width: 620px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+}

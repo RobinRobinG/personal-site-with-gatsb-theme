@@ -1,22 +1,24 @@
 {
-  "name": "my-site-with-theme",
-  "version": "1.0.0",
+  "name": "robinguan-com",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write src/**/*.{js,jsx}",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\""
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "dependencies": {
-    "@robinguan/gatsby-mdx-mui-theme": "^0.1.11",
-    "gatsby": "^2.19.34",
-    "react": "^16.13.0",
-    "react-dom": "^16.13.0"
-  },
-  "devDependencies": {
-    "prettier": "^1.18.2"
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
   }
 }
