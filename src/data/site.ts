@@ -5,15 +5,13 @@ import scca from '../assets/projects/scca-1.png';
 import netinspect from '../assets/projects/netinspect-1.png';
 import mightyvet from '../assets/projects/mightyvet-1.png';
 import washmemaybe from '../assets/projects/washmemaybe-5.png';
-import ecommerce from '../assets/projects/ecommerce-1.png';
-import notes from '../assets/projects/notes-4.png';
 import chewbebe from '../assets/projects/chewbebe-1.png';
 import kevinngyoga from '../assets/projects/kevinngyoga-1.png';
 
 export const site = {
   name: 'Robin Guan',
-  title: 'Robin Guan · Front-end developer',
-  description: 'I’m Robin, a front-end developer with an eye for UI/UX design!',
+  title: 'Robin Guan · Full-stack developer',
+  description: 'I’m Robin, a full-stack developer with an eye for UI/UX design.',
   email: 'hello@robinguan.com',
   social: [
     { name: 'GitHub', url: 'https://github.com/RobinRobinG' },
@@ -112,31 +110,6 @@ export const work: Project[] = [
     alt: 'Wash me, maybe? answering whether to wash the car today',
     links: [visit('https://washmemaybe.com'), github('https://github.com/RobinRobinG/car-wash')],
     accent: '#7cc4ff',
-  },
-  {
-    emoji: '🛒',
-    name: 'E-commerce',
-    description:
-      'An online shop with a cart, checkout and customer sign-up and log-in. Responsive across browsers and phones, with a React front end and Firebase for user and shop data.',
-    tags: ['React', 'Redux', 'Node.js', 'Express', 'Firebase', 'Stripe'],
-    image: ecommerce,
-    alt: 'E-commerce shop front with product categories',
-    links: [visit('https://some-random-shopping-site.herokuapp.com'), github('https://github.com/RobinRobinG/ecommerce-react-app')],
-    accent: '#ffcf6b',
-  },
-  {
-    emoji: '🗒️',
-    name: 'Scratchpad',
-    description:
-      'Take notes anywhere, on a laptop or a phone. Organize notes into boards and share boards with other people. React and Material-UI on the front end, AWS Lambda for the APIs and DynamoDB for user data.',
-    tags: ['React', 'Material-UI', 'AWS Lambda', 'API Gateway', 'DynamoDB'],
-    image: notes,
-    alt: 'Scratchpad board with notes',
-    links: [
-      visit('https://affectionate-easley-62f1fb.netlify.com/board/6a68a15b-641d-4749-84b9-7467498042b8'),
-      github('https://github.com/RobinRobinG/some-new-page'),
-    ],
-    accent: '#6ee7a8',
   },
   {
     emoji: '🍪',
