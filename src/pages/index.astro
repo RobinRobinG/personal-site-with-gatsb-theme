@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { current, site, work } from '../data/site';
+---
+
+<Base>
+  <section class="hero wrap" aria-labelledby="hi">
+    <div class="intro">
+      <p class="eyebrow">// front-end developer · UI/UX</p>
+      <h1 id="hi"><span class="wave" aria-hidden="true">👋</span><span class="typed" style="--n: 14">Hi, I'm Robin.</span></h1>
+      <p class="lead">
+        I design and build web apps, from interfaces and data visualizations to serverless back ends on AWS, and I care
+        about how they look and feel.
+      </p>
+      <div class="cta">
+        <a class="btn pri" href="#work">See my work</a>
+        <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <ul class="social" aria-label="Elsewhere">
+        {
+          site.social.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener">
+                {s.name}
+                <span aria-hidden="true"> ↗</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure class="code" aria-label="A short summary of Robin, written as code">
+      <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i><span>robin.ts</span></div>
+      <pre><code><span class="k">const</span> <span class="v">robin</span> = {'{'}
+  <span class="p">role</span>: <span class="s">'Front-end developer'</span>,
+  <span class="p">eye</span>: <span class="s">'UI/UX design'</span>,
+  <span class="p">stack</span>: [<span class="s">'React'</span>, <span class="s">'Angular'</span>, <span class="s">'TypeScript'</span>, <span class="s">'AWS'</span>],
+  <span class="p">building</span>: [<span class="s">'tinytools'</span>, <span class="s">'scrum poker'</span>],
+  <span class="p">sayHello</span>: <span class="l">true</span>,
+{'}'};</code></pre>
+    </figure>
+  </section>
+
+  <section id="now" class="wrap block" aria-labelledby="now-title">
+    <p class="eyebrow">01 · now</p>
+    <h2 id="now-title" class="section-title">What I'm building</h2>
+    <p class="section-lead">Side projects I'm working on now.</p>
+    <div class="stack">
+      {current.map((p, i) => <ProjectCard project={p} featured eager={i === 0} />)}
+    </div>
+  </section>
+
+  <section id="work" class="wrap block" aria-labelledby="work-title">
+    <p class="eyebrow">02 · work</p>
+    <h2 id="work-title" class="section-title">Selected work</h2>
+    <p class="section-lead">Products, client sites and experiments: design, front end and the services behind them.</p>
+    <div class="grid">
+      {work.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section id="contact" class="wrap block contact" aria-labelledby="contact-title">
+    <p class="eyebrow">03 · contact</p>
+    <h2 id="contact-title" class="section-title">Let's build something</h2>
+    <p class="section-lead">Have a project, a role or a question? I'd love to hear about it.</p>
+    <div class="cta">
+      <a class="btn pri" href={`mailto:${site.email}`}>Email {site.email}</a>
+      {
+        site.social.map((s) => (
+          <a class="btn" href={s.url} target="_blank" rel="noopener">
+            {s.name}
+            <span aria-hidden="true"> ↗</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding: clamp(48px, 9vw, 110px) 0 clamp(40px, 7vw, 90px);
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+  }
+  h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 0;
+    font: 600 clamp(38px, 6vw, 64px) / 1.05 var(--mono);
+    letter-spacing: -0.04em;
+  }
+  .wave {
+    display: inline-block;
+    font-size: 0.8em;
+    transform-origin: 70% 70%;
+    animation: wave 2.2s ease-in-out 0.6s 2;
+  }
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0); }
+    10%, 30% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+  }
+  .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 0.08em solid transparent;
+    animation: type calc(var(--n) * 45ms) steps(var(--n), end) both, cursor 0.7s steps(1) calc(var(--n) * 45ms) 3;
+  }
+  @keyframes type { from { width: 0; } to { width: calc(var(--n) * 1ch); } }
+  @keyframes cursor { 0% { border-color: var(--accent); } 50% { border-color: transparent; } }
+  .lead {
+    margin: 22px 0 28px;
+    font-size: clamp(18px, 1.8vw, 21px);
+    color: var(--mute);
+    max-width: 560px;
+  }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .social {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    font: 500 14px var(--mono);
+  }
+  .social a { color: var(--mute); text-decoration: none; }
+  .social a:hover { color: var(--ink); }
+
+  .code {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--well);
+    box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+    overflow: hidden;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .code-bar i { width: 11px; height: 11px; border-radius: 50%; background: #343845; }
+  .code-bar span { margin-left: 8px; font: 500 12.5px var(--mono); color: var(--mute); }
+  pre {
+    margin: 0;
+    padding: 22px 24px 26px;
+    overflow-x: auto;
+    font: 500 clamp(13px, 1.3vw, 15px) / 1.75 var(--mono);
+    color: var(--ink);
+  }
+  .k { color: #ff8fc7; }
+  .v { color: #7cc4ff; }
+  .p { color: #b49cff; }
+  .s { color: #6ee7a8; }
+  .l { color: #ffb86b; }
+
+  .block { padding: 56px 0 24px; }
+  .stack { display: grid; gap: 24px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  .contact {
+    margin-top: 48px;
+    padding: 48px clamp(24px, 5vw, 56px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background:
+      radial-gradient(600px 240px at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      var(--surface);
+  }
+  @media (max-width: 640px) {
+    .typed { white-space: normal; animation: none; }
+  }
+</style>
