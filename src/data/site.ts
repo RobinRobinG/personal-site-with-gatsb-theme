@@ -51,7 +51,7 @@ export const current: Project[] = [
     tags: ['Angular', 'TypeScript', 'Web Workers', 'WCAG 2.2', 'Netlify'],
     image: tinytools,
     alt: 'tinytools showing the EventBridge Pattern Tester explaining why an event does not match',
-    links: [visit('https://tinytinytools.netlify.app')],
+    links: [visit('https://usetinytools.dev')],
     accent: '#7cc4ff',
   },
   {

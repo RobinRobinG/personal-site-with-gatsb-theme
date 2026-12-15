@@ -1,6 +1,6 @@
 # robinguan.com
 
-My personal site: what I'm building now and selected past work. Built with [Astro](https://astro.build) in the same dark "terminal night" look as [tinytools](https://tinytinytools.netlify.app).
+My personal site: what I'm building now and selected past work. Built with [Astro](https://astro.build) in the same dark "terminal night" look as [tinytools](https://usetinytools.dev).
 
 ## Develop
 
